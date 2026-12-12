@@ -392,6 +392,18 @@ nav button:active,.sous button:active{transform:rotateX(0) translateY(5px)}
 .bonhomme .noir{stroke-width:.55}
 .bonhomme .lg{stroke-width:.45}
 .cup{fill:#b9f5a1}
+
+/* ===== Safari : plus de perspective permanente, galerie sans calques 3D ===== */
+main{perspective:none}
+.projets{perspective:none}
+@keyframes entree{from{opacity:0;transform:perspective(1600px) scale(.9) translateZ(-160px);filter:blur(6px) brightness(1.8)}to{opacity:1;transform:none;filter:none}}
+@keyframes sortie{to{opacity:0;transform:perspective(1600px) scale(1.14);filter:blur(6px) brightness(.7)}}
+@keyframes sousin{from{opacity:0;transform:perspective(1200px) translateY(40px) rotateX(-10deg)}}
+main>section.entre{animation-fill-mode:backwards}
+.in{animation-fill-mode:none}
+.photo img{transition:none}
+.photo:hover img{transform:none}
+.photo{transition:box-shadow .3s}
 </style>
 </head>
 <body>
