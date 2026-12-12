@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E18 – Thomas LESEC, portfolio</title>
+<meta name="description" content="E18, portfolio de Thomas LESEC : photographie, vidéo et courts métrages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 112'%3E%3Cg fill='none' stroke='%23c8a35a' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M28 90V52a32 32 0 0 1 64 0v38'/%3E%3Crect x='10' y='62' width='14' height='34' rx='7'/%3E%3Crect x='96' y='62' width='14' height='34' rx='7'/%3E%3Cpath d='M24 100H96'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Syne:wght@500;700;800&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#030504;
+  --foret:#0c1a12;
+  --mousse:#2c5a39;
+  --lichen:#8fbf7a;
+  --sauge:#dbe6d0;
+  --ocre:#c8a35a;
+  --display:"Syne",system-ui,sans-serif;
+  --texte:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noir);color:var(--sauge);scroll-behavior:smooth}
+body{font-family:var(--texte);font-size:1.15rem;line-height:1.65;min-height:100vh;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lichen);outline-offset:3px}
+
+/* Navigation */
+header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:.5rem 2rem;
+  align-items:center;justify-content:space-between;padding:1rem clamp(1rem,4vw,3rem);
+  background:rgba(3,5,4,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--foret)}
+.logo{font-family:var(--display);font-weight:800;font-size:1.1rem;text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav button,.sous button{font:inherit;font-family:var(--display);font-weight:500;font-size:.95rem;
+  background:none;border:0;color:var(--sauge);opacity:.65;padding:.4rem .9rem;cursor:pointer;
+  border-radius:99px;transition:opacity .2s,background .2s}
+nav button:hover,.sous button:hover{opacity:1}
+nav button[aria-selected=true],.sous button[aria-selected=true]{opacity:1;background:var(--mousse);color:#fff}
+
+main{padding:0 clamp(1rem,4vw,3rem)}
+section[hidden]{display:none}
+h1,h2,h3{font-family:var(--display);line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;margin-bottom:2rem}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+em{font-style:italic}
+
+/* Accueil */
+.hero{position:relative;min-height:calc(100vh - 4.5rem);display:grid;align-content:center;
+  margin:0 calc(-1 * clamp(1rem,4vw,3rem));padding:4rem clamp(1rem,4vw,3rem);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:140vmax;height:140vmax;
+  margin:-70vmax 0 0 -70vmax;
+  background:conic-gradient(from 0deg,var(--noir),var(--mousse),var(--noir) 30%,var(--lichen) 45%,var(--noir) 55%,var(--foret) 75%,var(--noir));
+  filter:blur(90px);opacity:.55;animation:tourne 50s linear infinite}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 30% 60%,transparent 20%,var(--noir) 85%)}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(3.2rem,12vw,10rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero p{max-width:34rem;margin-top:1.5rem;font-size:1.3rem}
+.hero .cta{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid var(--lichen);
+  background:none;color:var(--sauge);padding:.8rem 1.6rem;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--lichen);color:var(--noir)}
+.btn.plein{background:var(--lichen);color:var(--noir)}
+.btn.plein:hover{background:var(--sauge)}
+
+.da{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;padding:5rem 0}
+.da>div{border-top:2px solid var(--mousse);padding-top:1rem}
+.palette{display:flex;gap:.5rem;margin-top:1rem}
+.palette span{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid rgba(219,230,208,.25)}
+
+/* Présentation */
+.pres{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:clamp(2rem,5vw,5rem);padding:4rem 0 6rem;max-width:68rem}
+.portrait{aspect-ratio:3/4;border-radius:50% 50% 1rem 1rem;background:
+  radial-gradient(circle at 40% 30%,var(--lichen),transparent 55%),linear-gradient(160deg,var(--mousse),var(--noir));
+  display:grid;place-items:end center;padding:1rem;font-size:.9rem;opacity:.9;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.pres h3{margin-top:2rem;color:var(--lichen)}
+.pres p{max-width:42rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.tags li{list-style:none;border:1px solid var(--mousse);border-radius:99px;padding:.2rem .9rem;font-size:1rem}
+
+/* Projets */
+.projets{padding:4rem 0 6rem}
+.sous{display:flex;gap:.5rem;margin-bottom:2.5rem}
+.galerie{columns:3 260px;column-gap:1rem}
+.photo{break-inside:avoid;margin-bottom:1rem;position:relative;border-radius:.5rem;overflow:hidden;background:var(--foret)}
+.photo img{display:block;width:100%;height:auto}
+.photo .ph{display:grid;place-items:center;color:rgba(219,230,208,.6);font-size:.95rem}
+.photo figcaption{position:absolute;inset:auto 0 0 0;padding:1.5rem 1rem .8rem;font-size:.95rem;
+  background:linear-gradient(transparent,rgba(3,5,4,.85))}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.video .cadre{aspect-ratio:16/9;border-radius:.5rem;overflow:hidden;background:linear-gradient(135deg,var(--foret),var(--mousse));
+  display:grid;place-items:center}
+.video iframe{width:100%;height:100%;border:0}
+.video .play{width:4rem;height:4rem;border-radius:50%;border:2px solid var(--sauge);display:grid;place-items:center}
+.video .play::after{content:"";border-left:1.1rem solid var(--sauge);border-top:.7rem solid transparent;border-bottom:.7rem solid transparent;margin-left:.3rem}
+.video p{opacity:.8;font-size:1rem}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);padding:4rem 0 6rem;max-width:68rem}
+form{display:grid;gap:1.25rem}
+label{display:grid;gap:.35rem;font-family:var(--display);font-weight:500;font-size:.95rem}
+input,textarea{font:inherit;font-family:var(--texte);font-size:1.1rem;color:var(--sauge);background:var(--foret);
+  border:1px solid var(--mousse);border-radius:.5rem;padding:.8rem 1rem}
+input:focus,textarea:focus{border-color:var(--lichen);outline:none}
+textarea{min-height:9rem;resize:vertical}
+.liens{display:grid;gap:1rem;align-content:start}
+.liens a{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--mousse);padding:1rem 0;
+  text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.3rem;transition:color .2s,padding .2s}
+.liens a:hover{color:var(--lichen);padding-left:.5rem}
+.liens small{font-family:var(--texte);font-weight:400;font-size:1rem;opacity:.7;align-self:center}
+.merci{color:var(--lichen)}
+
+footer{padding:2rem clamp(1rem,4vw,3rem);border-top:1px solid var(--foret);font-size:.9rem;opacity:.7}
+
+@media(max-width:760px){
+  .pres,.contact{grid-template-columns:1fr}
+  .portrait{max-width:16rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ===== Motion, logo E18, fils verts ===== */
+:root{--logo:"Unbounded",system-ui,sans-serif}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--logo);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.mini{width:2.1rem;height:auto;flex:none;color:var(--ocre)}
+
+/* transitions 3D entre onglets */
+main{display:grid;perspective:1600px;perspective-origin:50% 25vh;overflow-x:clip;position:relative;z-index:1}
+main>section{grid-area:1/1;min-width:0;transform-origin:50% 25vh}
+main>section.entre{animation:entree .8s cubic-bezier(.2,.7,.2,1) both}
+main>section.sort{animation:sortie .55s cubic-bezier(.6,0,.8,.4) both;pointer-events:none}
+@keyframes entree{from{opacity:0;transform:translate3d(calc(var(--dir,1)*14%),0,-420px) rotateY(calc(var(--dir,1)*-22deg))}to{opacity:1;transform:none}}
+@keyframes sortie{to{opacity:0;transform:translate3d(calc(var(--dir,1)*-14%),0,-420px) rotateY(calc(var(--dir,1)*22deg))}}
+.projets{perspective:1200px}
+.in{transform-origin:50% 0;animation:sousin .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sousin{from{opacity:0;transform:translateY(40px) rotateX(-10deg)}}
+
+/* hero 3D */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:2rem 4rem;flex-wrap:wrap}
+.hero-texte{flex:1 1 22rem}
+.hero h1{font-family:var(--logo);font-weight:800;font-size:clamp(3.5rem,11vw,8.5rem);letter-spacing:-.04em;max-width:none}
+.scene{flex:0 1 26rem;perspective:900px;display:grid;place-items:center;padding:2rem}
+.flotte{transform-style:preserve-3d;animation:flotte 9s ease-in-out infinite alternate}
+@keyframes flotte{from{transform:rotateY(-14deg) rotateX(4deg)}to{transform:rotateY(14deg) rotateX(-4deg)}}
+.objet{position:relative;width:min(70vw,24rem);aspect-ratio:120/112;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.couche{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c1{color:var(--ocre);filter:drop-shadow(0 0 30px rgba(143,191,122,.35))}
+.c2{color:var(--lichen);opacity:.5;transform:translateZ(-50px)}
+.c3{color:var(--mousse);transform:translateZ(-100px)}
+.logo-e18{font-family:var(--logo);font-weight:700;font-size:11px;fill:var(--sauge);stroke:none}
+
+/* fils verts qui traversent le site */
+.fils{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.fil{position:absolute;left:-260px;border-radius:2px;animation:passe linear infinite}
+@keyframes passe{to{transform:translateX(calc(100vw + 520px))}}
+
+@media(prefers-reduced-motion:reduce){
+  .flotte,main>section.entre,main>section.sort,.in{animation:none}
+  .fils{display:none}
+  .objet{transition:none}
+}
+.tag{display:inline-block;font-family:var(--display);font-weight:500;font-size:.8rem;border:1px solid var(--lichen);color:var(--lichen);border-radius:99px;padding:.1rem .7rem;margin:.6rem 0 .3rem}
+.photo .tag{margin:0 0 .4rem}
+.etat{font-size:.95rem;opacity:.75}
+.etat.ok{color:var(--lichen);opacity:1}
+.services{padding:4rem 0 6rem;max-width:68rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3rem;margin-bottom:3rem}
+.liste li{list-style:none;padding:.7rem 0;border-bottom:1px solid var(--mousse)}
+.liste small{display:block;opacity:.65;font-size:.95rem}
+
+/* ===== Onglets clairs en 3D ===== */
+header{background:rgba(3,5,4,.6);backdrop-filter:blur(16px) saturate(1.3)}
+nav,.sous{perspective:700px}
+nav{gap:.6rem;padding:.45rem .5rem .6rem;border-radius:1.3rem;background:rgba(219,230,208,.06);border:1px solid rgba(219,230,208,.12)}
+.sous{gap:.7rem;padding:.2rem 0 .8rem}
+nav button,.sous button{
+  opacity:1;color:var(--noir);font-weight:700;border-radius:.9rem;padding:.55rem 1.15rem;
+  background:linear-gradient(180deg,#f6faf0,var(--sauge));
+  box-shadow:inset 0 1px 0 #fff,0 4px 0 #6f9a5f,0 10px 16px rgba(0,0,0,.55);
+  transform:rotateX(16deg);transform-origin:50% 100%;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+nav button:hover,.sous button:hover{opacity:1;transform:rotateX(0) translateY(-3px);
+  box-shadow:inset 0 1px 0 #fff,0 7px 0 #6f9a5f,0 16px 20px rgba(0,0,0,.5)}
+nav button[aria-selected=true],.sous button[aria-selected=true]{
+  background:linear-gradient(180deg,#a9d493,var(--lichen));color:var(--noir);
+  transform:rotateX(0) translateY(4px);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.25),0 0 0 #6f9a5f,0 0 22px rgba(143,191,122,.55)}
+nav button:active,.sous button:active{transform:rotateX(0) translateY(5px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3),0 0 0 #6f9a5f}
+@media(max-width:560px){nav button,.sous button{padding:.45rem .8rem;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){nav button,.sous button{transition:none}}
+
+
+/* ===== Transitions plus douces, sommaire, flow ===== */
+main>section.entre{animation:entree 1.05s cubic-bezier(.22,1,.36,1) .08s both;will-change:transform,opacity}
+main>section.sort{animation:sortie .7s cubic-bezier(.4,0,.2,1) both;will-change:transform,opacity}
+@keyframes entree{from{opacity:0;transform:translate3d(calc(var(--dir,1)*8%),0,-260px) rotateY(calc(var(--dir,1)*-12deg))}to{opacity:1;transform:none}}
+@keyframes sortie{to{opacity:0;transform:translate3d(calc(var(--dir,1)*-8%),0,-260px) rotateY(calc(var(--dir,1)*12deg))}}
+.in{animation:sousin .8s cubic-bezier(.22,1,.36,1) both}
+
+.flow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero::before{opacity:.4}
+.hero::after{background:radial-gradient(ellipse at 30% 60%,transparent 30%,rgba(3,5,4,.5) 90%)}
+
+nav{counter-reset:n}
+nav button::before{counter-increment:n;content:counter(n);font-size:.65rem;margin-right:.45rem;opacity:.55}
+
+.sommaire{padding:4rem 0 1rem;max-width:68rem}
+.sommaire h3{color:var(--lichen);margin-bottom:1rem}
+.rang{display:grid;grid-template-columns:4.5rem 1fr auto;align-items:center;gap:1rem;width:100%;text-align:left;
+  background:none;border:0;border-top:1px solid var(--mousse);color:var(--sauge);padding:1.4rem 0;cursor:pointer;font:inherit;
+  transition:padding .35s cubic-bezier(.22,1,.36,1),color .3s,background .3s}
+.rang:last-child{border-bottom:1px solid var(--mousse)}
+.rang .num{font-family:var(--logo);font-weight:800;font-size:clamp(1.6rem,4vw,2.6rem);color:transparent;-webkit-text-stroke:1px var(--ocre);transition:color .3s}
+.rang .tit{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.5vw,2.4rem);line-height:1.1}
+.rang .des{display:block;opacity:.7;font-size:1.05rem}
+.rang .fl{font-family:var(--display);font-size:1.6rem;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rang:hover{padding-left:1rem;color:var(--lichen);background:linear-gradient(90deg,rgba(143,191,122,.08),transparent)}
+.rang:hover .num{color:var(--ocre)}
+.rang:hover .fl{transform:translateX(.5rem)}
+@media(max-width:560px){.rang{grid-template-columns:3rem 1fr auto}}
+@media(prefers-reduced-motion:reduce){main>section.entre,main>section.sort,.in{animation:none}.rang{transition:none}}
+
+/* ===== Écran de cinéma ===== */
+.ecran{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.ecran i{position:absolute;left:0;right:0;height:0;background:#000}
+.ecran .h{top:0}.ecran .b{bottom:0}
+.ecran .lueur{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,rgba(219,230,208,.28),transparent 60%)}
+.ecran .cadre{position:absolute;inset:14vh 12vw;border:2px solid var(--lichen);border-radius:.3rem;opacity:0;box-shadow:0 0 30px rgba(143,191,122,.6),inset 0 0 60px rgba(143,191,122,.25)}
+.ecran.joue i{animation:barre 1.15s cubic-bezier(.65,0,.35,1)}
+.ecran.joue .cadre{animation:cadre 1.15s cubic-bezier(.22,1,.36,1)}
+.ecran.joue .lueur{animation:lueur 1.15s ease-out}
+@keyframes barre{0%,100%{height:0}35%,65%{height:17vh}}
+@keyframes cadre{0%{opacity:0;transform:scale(.55)}25%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes lueur{0%,100%{opacity:0}30%{opacity:1}}
+main>section.entre{animation:entree 1s cubic-bezier(.22,1,.36,1) .3s both}
+main>section.sort{animation:sortie .6s cubic-bezier(.4,0,.2,1) both}
+@keyframes entree{from{opacity:0;transform:scale(.9) translateZ(-160px);filter:blur(6px) brightness(1.8)}to{opacity:1;transform:none;filter:none}}
+@keyframes sortie{to{opacity:0;transform:scale(1.14);filter:blur(6px) brightness(.7)}}
+
+/* ===== Photos encadrées, néon, bandeau ===== */
+.photos-accueil{padding:4rem 0 1rem}
+.titre-ligne{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.titre-ligne h2{margin-bottom:0}
+.cadres{display:flex;gap:1.8rem;overflow-x:auto;padding:3rem 1.5rem 3.5rem;margin:0 -1.5rem;scroll-snap-type:x proximity}
+.cadre-photo{flex:0 0 clamp(190px,22vw,260px);scroll-snap-align:center;aspect-ratio:3/4;display:flex;flex-direction:column;gap:.6rem;
+  padding:.7rem .7rem .5rem;background:var(--foret);border:2px solid var(--mousse);border-radius:.5rem;color:var(--sauge);font:inherit;cursor:pointer;text-align:left}
+.cadre-photo .img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:.2rem;display:block}
+.cadre-photo .leg{font-family:var(--display);font-size:.85rem;font-weight:500}
+.neon{transform:perspective(900px) rotateY(var(--ry,-9deg)) rotateX(var(--rx,0deg)) translateZ(var(--z,0px));
+  transition:transform .18s ease-out,box-shadow .35s,border-color .35s}
+.neon:hover{border-color:#b9f5a1;box-shadow:0 0 0 1px #b9f5a1,0 0 12px 2px var(--lichen),0 0 42px 6px rgba(143,191,122,.55),inset 0 0 22px rgba(143,191,122,.3)}
+.dispo{--ry:0deg;margin:2rem 0 6rem;max-width:68rem;padding:clamp(2rem,5vw,4rem);border:2px solid var(--mousse);border-radius:1.2rem;
+  background:linear-gradient(135deg,rgba(44,90,57,.35),rgba(12,26,18,.85))}
+.dispo h2{margin:.5rem 0 1rem;max-width:20ch}
+.dispo p{margin-bottom:1.5rem}
+.dispo .pt{font-family:var(--display);font-weight:500;color:var(--lichen);display:flex;gap:.6rem;align-items:center;margin:0}
+.dispo .pt::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--lichen);box-shadow:0 0 10px var(--lichen);animation:clign 1.6s ease-in-out infinite alternate}
+@keyframes clign{to{opacity:.3}}
+
+/* ===== Logo vivant et petit bonhomme ===== */
+.scene{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+.logo-e18{animation:pulse 4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.6}to{opacity:1}}
+.noir{fill:#050706;stroke:var(--lichen);stroke-width:.9}
+.lg{fill:none;stroke:var(--lichen);stroke-width:.8;stroke-linecap:round}
+.vet{fill:none;stroke:#050706;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.marche,.assis{opacity:0;animation-duration:16s;animation-iteration-count:infinite;filter:drop-shadow(0 0 2px rgba(143,191,122,.7))}
+.marche{animation-name:va;animation-timing-function:linear}
+.assis{animation-name:assis;animation-timing-function:ease-in-out}
+.jambe,.bras{transform-box:fill-box;transform-origin:50% 0;animation:pas .7s ease-in-out infinite alternate}
+.jambe.b,.bras.a{animation-direction:alternate-reverse}
+@keyframes pas{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes va{
+  0%,3%{opacity:0;transform:translateX(-25px)}
+  6%{opacity:1}
+  29%{opacity:1;transform:translateX(60px)}
+  30%,75%{opacity:0;transform:translateX(60px)}
+  76%{opacity:1;transform:translateX(62px)}
+  94%{opacity:1;transform:translateX(160px)}
+  97%,100%{opacity:0;transform:translateX(170px)}}
+@keyframes assis{
+  0%,29.5%{opacity:0;transform:translateY(-14px)}
+  30.5%{opacity:1;transform:translateY(-14px)}
+  37%,70%{opacity:1;transform:translateY(0)}
+  76%{opacity:1;transform:translateY(-14px)}
+  77%,100%{opacity:0;transform:translateY(-14px)}}
+
+@media(prefers-reduced-motion:reduce){
+  .ecran{display:none}
+  main>section.entre,main>section.sort{animation:none}
+  .scene,.logo-e18,.dispo .pt::before{animation:none}
+  .marche,.assis{display:none}
+  .neon{transition:none}
+}
+
+/* ===== Cadre photo unique ===== */
+.cadre-unique{--ry:-5deg;position:relative;max-width:46rem;margin:3rem auto 3.5rem;padding:.8rem .8rem 2.8rem;background:var(--foret);
+  border:2px solid var(--mousse);border-radius:.6rem;cursor:pointer}
+.diapos{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:.25rem;background:#000}
+.diapo{position:absolute;inset:0;margin:0;opacity:0;transform:translateX(8%) scale(1.04);
+  transition:opacity .9s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.diapo.actif{opacity:1;transform:none}
+.diapo.passe{transform:translateX(-8%) scale(1.04)}
+.diapo .img{display:block;width:100%;height:100%;object-fit:cover}
+.diapo figcaption{position:absolute;inset:auto 0 0 0;padding:2rem 1rem .8rem;font-family:var(--display);font-size:.95rem;
+  background:linear-gradient(transparent,rgba(3,5,4,.85))}
+.points{position:absolute;left:0;right:0;bottom:.9rem;display:flex;justify-content:center;gap:.7rem}
+.points button{width:.75rem;height:.75rem;padding:0;border-radius:50%;border:1px solid var(--lichen);background:none;cursor:pointer;transition:background .3s,box-shadow .3s}
+.points button[aria-current=true]{background:var(--lichen);box-shadow:0 0 8px var(--lichen)}
+
+/* ===== Petit bonhomme au casque ===== */
+.bonhomme .noir{stroke-width:.35}
+.bonhomme .lg{stroke-width:.3}
+.bonhomme .jambe,.bonhomme .bras{animation-duration:.45s}
+.bonhomme{filter:drop-shadow(0 0 1px rgba(143,191,122,.9))}
+.casque{fill:none;stroke:var(--lichen);stroke-width:.55;stroke-linecap:round}
+.cup{fill:var(--lichen);stroke:none}
+.note{font-size:3.4px;fill:var(--lichen);opacity:0;animation:note 2.4s ease-out infinite}
+.note.n2{animation-delay:1.2s}
+@keyframes note{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.bonhomme{display:none}.diapo{transition:none}}
+
+/* ===== Diaporama : photos verticales ===== */
+.cadre-unique{max-width:30rem}
+.diapos{aspect-ratio:4/5}
+.diapo .fond{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(28px) brightness(.55)}
+.diapo .img{position:absolute;inset:0;object-fit:contain}
+.points{flex-wrap:wrap;gap:.4rem;padding:0 1rem}
+.points button{width:.5rem;height:.5rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="siege" viewBox="0 0 120 112">
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 90V52a32 32 0 0 1 64 0v38"/>
+    <path d="M40 82V54a20 20 0 0 1 40 0v28" stroke-width="1.6"/>
+    <rect x="10" y="62" width="14" height="34" rx="7"/>
+    <rect x="96" y="62" width="14" height="34" rx="7"/>
+    <path d="M24 100H96"/>
+  </g></symbol></svg>
+<div class="fils" aria-hidden="true"></div>
+<div class="ecran" aria-hidden="true"><i class="h"></i><i class="b"></i><div class="lueur"></div><div class="cadre"></div></div>
+
+<header>
+  <a class="logo" href="#accueil" aria-label="E18, accueil"><svg class="mini" viewBox="0 0 120 112" aria-hidden="true"><use href="#siege"/></svg><span>E18</span></a>
+  <nav role="tablist" aria-label="Navigation principale">
+    <button role="tab" data-page="accueil">Accueil</button>
+    <button role="tab" data-page="presentation">Présentation</button>
+    <button role="tab" data-page="projets">Projets</button>
+    <button role="tab" data-page="services">Services</button>
+    <button role="tab" data-page="contact">Contact</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section id="accueil" hidden>
+  <div class="hero">
+    <div class="hero-texte">
+      <h1>E18</h1>
+      <p>Thomas LESEC, 19 ans, basé à Rennes. Photographie, réalisation, cadrage et montage pour le cinéma, la musique et l’événementiel.</p>
+      <div class="cta">
+        <button class="btn plein" data-go="projets">Voir mes projets</button>
+        <button class="btn" data-go="services">Mes services</button>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true"><div class="flotte"><div class="objet">
+      <svg class="couche c3" viewBox="0 0 120 112"><use href="#siege"/></svg>
+      <svg class="couche c2" viewBox="0 0 120 112"><use href="#siege"/></svg>
+      <svg class="couche c1" viewBox="0 0 120 112"><use href="#siege"/><text x="60" y="64" text-anchor="middle" class="logo-e18">E18</text>
+        <g class="bonhomme" id="bonhomme" opacity="0">
+          <g class="jambe b"><rect class="noir" x="-.75" y="-5.4" width="1.5" height="5.4" rx=".7"/></g>
+          <g class="bras b"><rect class="noir" x="-.65" y="-10.8" width="1.3" height="4.8" rx=".6"/></g>
+          <rect class="noir" x="-1.8" y="-11" width="3.6" height="6" rx="1.4"/>
+          <path class="lg" d="M-1.7 -7.6H1.7M-1.7 -6.2H1.7"/>
+          <circle class="noir" cx="0" cy="-13.4" r="2.5"/><circle cx=".9" cy="-13.3" r="1.3" fill="#000"/>
+          <path class="casque" d="M-2.9 -13.4a2.9 3.1 0 0 1 5.8 0"/><ellipse class="cup" cx="-.2" cy="-13" rx=".85" ry="1.3"/>
+          <g class="jambe a"><rect class="noir" x="-.75" y="-5.4" width="1.5" height="5.4" rx=".7"/></g>
+          <g class="bras a"><rect class="noir" x="-.65" y="-10.8" width="1.3" height="4.8" rx=".6"/></g>
+          <text class="note" x="1" y="-17">♪</text><text class="note n2" x="-4" y="-18">♫</text>
+        </g></svg>
+    </div></div></div>
+  </div>
+  <div class="sommaire">
+    <h3>Sommaire</h3>
+    <button class="rang" data-scroll="photos-accueil"><span class="num">1</span><span><span class="tit">Accueil</span><span class="des">Mes photos et ma disponibilité. Vous êtes ici.</span></span><span class="fl">↓</span></button>
+    <button class="rang" data-go="presentation"><span class="num">2</span><span><span class="tit">Présentation</span><span class="des">Qui je suis, d’où je viens, ce que je veux faire.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-go="projets"><span class="num">3</span><span><span class="tit">Projets</span><span class="des">Photos, vidéos et courts métrages.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-go="services"><span class="num">4</span><span><span class="tit">Services</span><span class="des">Ce que je propose et mon matériel.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-go="contact"><span class="num">5</span><span><span class="tit">Contact</span><span class="des">Un message, mes réseaux, réponse sous 24 h.</span></span><span class="fl">→</span></button>
+  </div>
+  <div class="photos-accueil" id="photos-accueil">
+    <div class="titre-ligne"><h2>Mes photos</h2><button class="btn" data-go="projets-photos">Voir toutes mes photos</button></div>
+    <!-- Remplacez chaque <span class="img"> par : <img class="img" src="images/ma-photo.jpg" alt="Description"> -->
+    <div class="cadre-unique neon" data-tilt data-go="projets-photos" role="button" tabindex="0" aria-label="Voir toutes mes photos">
+      <div class="diapos">
+        <figure class="diapo actif"><img class="fond" src="images/photos/01.jpg" alt="" aria-hidden="true"><img class="img" src="images/photos/01.jpg" alt="Scène éclairée par des faisceaux dorés, un claviériste à gauche" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/02.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/02.jpg" alt="Silhouette d’un artiste au micro sous des faisceaux de lumière bleus" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/03.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/03.jpg" alt="Chanteuse sous des lumières rouges et une fumée turquoise" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/04.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/04.jpg" alt="Artiste au micro dans une lumière turquoise" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/05.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/05.jpg" alt="Groupe sur scène sous des lumières bleues et violettes" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/06.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/06.jpg" alt="Artiste au micro dans une lumière orange" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/07.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/07.jpg" alt="Deux silhouettes dans une fumée orange" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/08.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/08.jpg" alt="Artiste au micro dans une lumière verte" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/09.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/09.jpg" alt="Chanteuse éclairée en rose sur scène" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/10.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/10.jpg" alt="Artiste au micro, bras tendu, dans une lumière violette" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/11.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/11.jpg" alt="Flûtiste sur scène sous des structures éclairées en bleu" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/12.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/12.jpg" alt="Silhouette de profil dans une lumière bleue" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/13.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/13.jpg" alt="Chanteuse face au public, vue depuis la scène" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/14.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/14.jpg" alt="Artiste au micro dans une lumière bleue et orange" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/15.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/15.jpg" alt="Silhouette d’une chanteuse dans une brume bleue" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/16.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/16.jpg" alt="Artiste de profil dans une lumière rouge" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/17.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/17.jpg" alt="Artiste au micro dans une brume violette" loading="lazy" decoding="async"></figure>
+        <figure class="diapo"><img class="fond" src="images/photos/18.jpg" alt="" aria-hidden="true" loading="lazy"><img class="img" src="images/photos/18.jpg" alt="Artiste au micro dans la pénombre bleue" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="points"></div>
+    </div>
+  </div>
+  <div class="dispo neon" data-tilt>
+    <p class="pt">Disponible</p>
+    <h2>Tournages, shootings et captations à Rennes et Paris.</h2>
+    <p>Réponse sous 24 h maximum.</p>
+    <button class="btn plein" data-go="contact">Me contacter</button>
+  </div>
+</section>
+
+<!-- PRÉSENTATION -->
+<section id="presentation" hidden>
+  <div class="pres">
+    <div class="portrait"><img src="images/portrait.jpg" alt="Portrait de Thomas LESEC"></div>
+    <div>
+      <h2>Qui je suis</h2>
+      <p>Je m’appelle Thomas, j’ai 19 ans et je viens de Rennes. Photographe, réalisateur, cadreur et monteur, je me forme à l’audiovisuel et je veux travailler dans le cinéma, la musique, le streaming et le sport.</p>
+      <h3>D’où je viens</h3>
+      <p>J’ai passé un bac professionnel électricité avant de me tourner vers l’audiovisuel, que j’étudie aujourd’hui en deuxième année. J’ai aussi été monteur pendant cinq mois.</p>
+      <h3>Ce que je veux faire</h3>
+      <p>Monter sur Paris prochainement et travailler dans les secteurs qui me passionnent, en continuant à shooter, cadrer, monter et réaliser.</p>
+      <h3>Mes centres d’intérêt</h3>
+      <ul class="tags"><li>Cinéma</li><li>Musique</li><li>Streaming</li><li>Sport</li><li>Créativité</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets" hidden>
+  <div class="projets">
+    <h2>Projets</h2>
+    <div class="sous" role="tablist" aria-label="Type de projets">
+      <button role="tab" data-sub="photos">Photos</button>
+      <button role="tab" data-sub="videos">Vidéos et courts métrages</button>
+    </div>
+
+    <div id="photos" class="galerie" hidden>
+      <!-- Remplacez chaque bloc .ph par : <img src="images/nom-du-fichier.jpg" alt="Description"> -->
+      <figure class="photo"><div class="ph" style="aspect-ratio:4/5;background:linear-gradient(160deg,#2c5a39,#030504)">Rennes de la nuit</div><figcaption><span class="tag">Photographe</span><br>Rennes de la nuit, le 360, Rennes. 26 novembre 2026</figcaption></figure>
+      <figure class="photo"><div class="ph" style="aspect-ratio:3/2;background:linear-gradient(20deg,#0c1a12,#8fbf7a55)">Jolagreen23 au MEM.</div><figcaption><span class="tag">Photographe</span><br>Concert de Jolagreen23, le MEM., Rennes. 3 décembre 2026</figcaption></figure>
+    </div>
+
+    <div id="videos" class="videos" hidden>
+      <!-- Remplacez .play par : <iframe src="https://www.youtube.com/embed/ID_VIDEO" title="Titre" allowfullscreen loading="lazy"></iframe> -->
+      <article class="video"><div class="cadre"><span class="play"></span></div><span class="tag">Réalisation</span><h3>Concert de Jolagreen23</h3><p>Le MEM., Rennes. Décembre 2026</p><p class="etat ok">Disponible</p></article>
+      <article class="video"><div class="cadre"><span class="play"></span></div><span class="tag">Cadrage</span><h3>Aftermovie Rennes de la nuit</h3><p>Le 360, Rennes. Novembre 2026</p><p class="etat">Bientôt disponible, en montage</p></article>
+      <article class="video"><div class="cadre"><span class="play"></span></div><span class="tag">Réalisation</span><h3>Court métrage (titre à venir)</h3><p>Tourné en juin 2026</p><p class="etat">En cours de montage</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" hidden>
+  <div class="services">
+    <h2>Services</h2>
+    <div class="cols">
+      <div>
+        <h3>Ce que je propose</h3>
+        <ul class="liste">
+          <li>Tournage de courts métrages</li>
+          <li>Captation de festivals</li>
+          <li>Shooting photo</li>
+          <li>Montage</li>
+          <li>Cadrage</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Mon matériel</h3>
+        <ul class="liste">
+          <li>Lumix GH4<small>objectif 25-60 mm</small></li>
+          <li>Fujifilm FinePix S1600<small>zoom 5,0-75,0 mm, f/3,1-5,6</small></li>
+          <li>iPhone 14 Pro<small>avec stabilisateur</small></li>
+          <li>DJI Mic 2<small>prise de son</small></li>
+        </ul>
+      </div>
+    </div>
+    <p>Réponse sous 24 h maximum.</p>
+    <p style="margin-top:1.5rem"><button class="btn plein" data-go="contact">Me contacter</button></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" hidden>
+  <div class="contact">
+    <div>
+      <h2>Écrivez-moi</h2>
+      <p style="margin-bottom:1.5rem">Réponse sous 24 h maximum.</p>
+      <!-- Remplacez VOTRE_ID par l’identifiant de votre formulaire Formspree (formspree.io) -->
+      <form id="form" action="https://formspree.io/f/VOTRE_ID" method="POST">
+        <label>Nom<input name="name" type="text" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+        <button class="btn plein" type="submit">Envoyer le message</button>
+        <p class="merci" id="statut" role="status"></p>
+      </form>
+    </div>
+    <div class="liens">
+      <h2>Ou retrouvez-moi</h2>
+      <a href="https://www.linkedin.com/in/thomaslesece18/" target="_blank" rel="noopener">LinkedIn <small>parcours et collaborations</small></a>
+      <a href="https://www.instagram.com/toto_lscc" target="_blank" rel="noopener">Instagram <small>mes images au quotidien</small></a>
+      <a href="mailto:thomas.contacte18@gmail.com">thomas.contacte18@gmail.com <small>écrire directement</small></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© <span id="annee"></span> Thomas LESEC, E18. Tous droits réservés sur les photos et vidéos présentées.</footer>
+
+<script>
+const pages = ["accueil","presentation","projets","services","contact"];
+const subs = ["photos","videos"];
+
+const main = document.querySelector("main");
+let courant = null, subCourant = null;
+function route(){
+  const [page, sub] = (location.hash.slice(1) || "accueil").split("-");
+  const p = pages.includes(page) ? page : "accueil";
+  const s = subs.includes(sub) ? sub : "photos";
+  if (p !== courant){
+    const dir = courant ? (Math.sign(pages.indexOf(p) - pages.indexOf(courant)) || 1) : 1;
+    main.style.setProperty("--dir", dir);
+    if (courant){ const ecran = document.querySelector(".ecran"); ecran.classList.remove("joue"); void ecran.offsetWidth; ecran.classList.add("joue"); }
+    const neuve = document.getElementById(p);
+    neuve.hidden = false; neuve.classList.add("entre");
+    setTimeout(() => neuve.classList.remove("entre"), 1400);
+    if (courant){
+      const vieille = document.getElementById(courant);
+      vieille.classList.add("sort");
+      setTimeout(() => { vieille.classList.remove("sort"); if (vieille.id !== courant) vieille.hidden = true; }, 700);
+    }
+    courant = p; subCourant = null;
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("nav [data-page]").forEach(b => b.setAttribute("aria-selected", b.dataset.page === p));
+  subs.forEach(id => {
+    const el = document.getElementById(id);
+    const visible = p === "projets" && id === s;
+    el.hidden = !visible;
+    if (visible && subCourant !== s){ el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
+  });
+  if (p === "projets") subCourant = s;
+  document.querySelectorAll("[data-sub]").forEach(b => b.setAttribute("aria-selected", b.dataset.sub === s));
+}
+document.querySelectorAll("nav [data-page]").forEach(b => b.onclick = () => location.hash = b.dataset.page);
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => location.hash = b.dataset.go);
+document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => location.hash = "projets-" + b.dataset.sub);
+window.addEventListener("hashchange", route);
+route();
+
+document.getElementById("annee").textContent = new Date().getFullYear();
+
+const form = document.getElementById("form"), statut = document.getElementById("statut");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  statut.textContent = "Envoi en cours…";
+  try {
+    const r = await fetch(form.action, {method:"POST", body:new FormData(form), headers:{Accept:"application/json"}});
+    if (r.ok) { form.reset(); statut.textContent = "Message envoyé, merci ! Je vous réponds vite."; }
+    else throw new Error();
+  } catch {
+    statut.textContent = "L’envoi a échoué. Écrivez-moi directement par mail.";
+  }
+});
+
+// Fils verts qui traversent le site (change 14 pour plus ou moins de lignes)
+const verts = ["#8fbf7a","#2c5a39","#5f9a5a","#b7d99f","#3f7d4a","#a8cf8d"];
+const fils = document.querySelector(".fils");
+for (let i = 0; i < 14; i++){
+  const f = document.createElement("div"), d = 7 + Math.random() * 11, c = verts[i % verts.length];
+  f.className = "fil";
+  f.style.cssText = `top:${5 + Math.random() * 90}%;width:${70 + Math.random() * 190}px;height:${[1,1,2,3][i % 4]}px;` +
+    `background:linear-gradient(90deg,transparent,${c});opacity:${.35 + Math.random() * .5};` +
+    `animation-duration:${d}s;animation-delay:-${Math.random() * d}s`;
+  fils.appendChild(f);
+}
+
+// Le logo du hero s’incline avec la souris
+const hero = document.querySelector(".hero"), objet = document.querySelector(".objet");
+hero.addEventListener("pointermove", e => {
+  const r = hero.getBoundingClientRect();
+  objet.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 30 + "deg");
+  objet.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 24 + "deg");
+});
+hero.addEventListener("pointerleave", () => { objet.style.setProperty("--ry", "0deg"); objet.style.setProperty("--rx", "0deg"); });
+
+document.querySelectorAll("[data-scroll]").forEach(b => b.onclick = () => document.getElementById(b.dataset.scroll).scrollIntoView({behavior:"smooth"}));
+
+// Flow nature : lignes ondulantes en fond
+const cv = document.createElement("canvas"); cv.className = "flow"; cv.setAttribute("aria-hidden", "true"); document.body.prepend(cv);
+const ctx = cv.getContext("2d"); let W, H;
+function taille(){ const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+taille(); addEventListener("resize", taille);
+let mx = 0; addEventListener("pointermove", e => mx = e.clientX / innerWidth - .5);
+const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const teintes = ["143,191,122","95,154,90","44,90,57","183,217,159","63,125,74"], N = 26;
+function flow(ms){
+  const t = ms / 1000; ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < N; i++){
+    const k = i / (N - 1), base = H * (.2 + .8 * k), A = 14 + k * 46;
+    ctx.beginPath();
+    for (let x = -10; x <= W + 10; x += 14){
+      const y = base + Math.sin(x * .004 + t * .35 + i * .32 + mx * 1.2) * A + Math.sin(x * .011 - t * .22 + i * .18) * A * .35;
+      x === -10 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = `rgba(${teintes[i % 5]},${.07 + k * .22})`;
+    ctx.lineWidth = i % 5 === 0 ? 2 : 1; ctx.stroke();
+  }
+  if (!calme) requestAnimationFrame(flow);
+}
+requestAnimationFrame(flow);
+
+// Inclinaison 3D au survol (photos et bandeau)
+document.querySelectorAll("[data-tilt]").forEach(el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 18 + "deg");
+    el.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 18 + "deg");
+    el.style.setProperty("--z", "40px");
+  });
+  el.addEventListener("pointerleave", () => ["--ry", "--rx", "--z"].forEach(p => el.style.removeProperty(p)));
+});
+
+// Diaporama : une photo toutes les 5 secondes
+const diapos = [...document.querySelectorAll(".diapo")], points = document.querySelector(".points"), cadreU = document.querySelector(".cadre-unique");
+let cur = 0, minuteur;
+function aller(n){
+  const vieille = diapos[cur]; vieille.classList.remove("actif"); vieille.classList.add("passe");
+  setTimeout(() => vieille.classList.remove("passe"), 1300);
+  cur = n; diapos[cur].classList.remove("passe"); diapos[cur].classList.add("actif");
+  [...points.children].forEach((b, k) => b.setAttribute("aria-current", k === cur));
+}
+function lancer(){ clearInterval(minuteur); if (!calme) minuteur = setInterval(() => aller((cur + 1) % diapos.length), 5000); }
+diapos.forEach((_, k) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Photo " + (k + 1));
+  b.onclick = e => { e.stopPropagation(); aller(k); lancer(); }; points.appendChild(b); });
+aller(0); lancer();
+cadreU.addEventListener("pointerenter", () => clearInterval(minuteur));
+cadreU.addEventListener("pointerleave", lancer);
+cadreU.addEventListener("keydown", e => { if (e.key === "Enter") location.hash = "projets-photos"; });
+
+// Le petit bonhomme marche sur l’arche du siège, puis disparaît, en boucle
+const bonhomme = document.getElementById("bonhomme");
+function marche(ms){
+  const u = ((ms / 1000) % 12) / 12, walk = Math.min(u / .68, 1);
+  const th = Math.PI * (165 - 150 * walk) / 180;
+  const x = 60 + 34 * Math.cos(th), y = 52 - 34 * Math.sin(th), phi = 90 - th * 180 / Math.PI;
+  let op = 1, sc = 1;
+  if (u < .04){ op = u / .04; sc = .4 + .6 * op; }
+  else if (u > .68 && u < .74){ op = 1 - (u - .68) / .06; sc = op; }
+  else if (u >= .74){ op = 0; }
+  bonhomme.setAttribute("transform", `translate(${x} ${y}) rotate(${phi}) scale(${sc})`);
+  bonhomme.setAttribute("opacity", op);
+  requestAnimationFrame(marche);
+}
+if (!calme) requestAnimationFrame(marche);
+</script>
+</body>
+</html>
