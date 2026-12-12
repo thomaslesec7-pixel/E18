@@ -373,6 +373,25 @@ nav button:active,.sous button:active{transform:rotateX(0) translateY(5px)}
   .hero{padding-top:2.5rem}
   .scene{padding:1rem 0 2rem}
 }
+
+/* ===== Correctifs : bonhomme sur mobile, galerie, fondu du hero ===== */
+.couche{inset:auto;left:-16.6667%;top:-26.7857%;width:133.3333%;height:153.5714%}
+
+.galerie{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.photo{margin:0;break-inside:auto;aspect-ratio:3/4;isolation:auto;overflow:hidden;border-radius:.5rem;
+  transition:box-shadow .35s}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.photo:hover{transform:none;box-shadow:0 0 0 1px #b9f5a1,0 0 14px 2px var(--lichen),0 0 36px 4px rgba(143,191,122,.45)}
+.photo:hover img{transform:scale(1.05)}
+
+.hero{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+
+/* Rendu net : pas de filtre flou sur le logo 3D (il pixelisait le dessin sur mobile) */
+.c1,.bonhomme{filter:none}
+.scene{background:radial-gradient(circle at 50% 55%,rgba(143,191,122,.2),transparent 62%)}
+.bonhomme .noir{stroke-width:.55}
+.bonhomme .lg{stroke-width:.45}
+.cup{fill:#b9f5a1}
 </style>
 </head>
 <body>
@@ -412,9 +431,9 @@ nav button:active,.sous button:active{transform:rotateX(0) translateY(5px)}
       </div>
     </div>
     <div class="scene" aria-hidden="true"><div class="flotte"><div class="objet">
-      <svg class="couche c3" viewBox="0 0 120 112"><use href="#siege"/></svg>
-      <svg class="couche c2" viewBox="0 0 120 112"><use href="#siege"/></svg>
-      <svg class="couche c1" viewBox="0 0 120 112"><use href="#siege"/><text x="60" y="64" text-anchor="middle" class="logo-e18">E18</text>
+      <svg class="couche c3" viewBox="-20 -30 160 172"><use href="#siege" width="120" height="112"/></svg>
+      <svg class="couche c2" viewBox="-20 -30 160 172"><use href="#siege" width="120" height="112"/></svg>
+      <svg class="couche c1" viewBox="-20 -30 160 172"><use href="#siege" width="120" height="112"/><text x="60" y="64" text-anchor="middle" class="logo-e18">E18</text>
         <g class="bonhomme" id="bonhomme" opacity="0">
           <g class="jambe b"><rect class="noir" x="-.75" y="-5.4" width="1.5" height="5.4" rx=".7"/></g>
           <g class="bras b"><rect class="noir" x="-.65" y="-10.8" width="1.3" height="4.8" rx=".6"/></g>
