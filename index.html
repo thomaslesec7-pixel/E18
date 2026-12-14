@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Syne:wght@500;700;800&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&text=%E5%85%A5%E5%8F%A3%E8%87%AA%E5%B7%B1%E7%B4%B9%E4%BB%8B%E4%BD%9C%E5%93%81%E4%BB%95%E4%BA%8B%E9%80%A3%E7%B5%A1%E6%98%A0%E5%83%8F%E5%86%99%E7%9C%9F%E9%9F%B3%E6%A5%BD%E3%83%BB&display=swap" rel="stylesheet">
 <style>
 :root{
   --noir:#030504;
@@ -433,6 +434,30 @@ main>section.entre{animation-fill-mode:backwards}
 .exp{padding:0;margin:.5rem 0 0;max-width:42rem}
 .exp li{list-style:none;padding:.75rem 0;border-bottom:1px solid var(--mousse)}
 .exp strong{color:var(--lichen);font-family:var(--display);font-weight:500}
+
+/* ===== Touche japonaise discrète ===== */
+:root{--jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Sans CJK JP","Noto Sans CJK HK",serif}
+.jp{font-family:var(--jp);font-weight:400;font-size:.34em;letter-spacing:.35em;color:var(--ocre);margin-left:1.1em;vertical-align:middle;opacity:.85;white-space:nowrap}
+.rang .tit .jp{font-size:.42em}
+.jp-vert{position:absolute;right:1.4rem;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--jp);font-size:.95rem;letter-spacing:.7em;color:var(--ocre);opacity:.7}
+@media(max-width:760px){.jp-vert{display:none}}
+.scene{position:relative}
+.flotte{position:relative;z-index:1}
+.enso{position:absolute;left:50%;top:50%;width:116%;max-width:none;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;z-index:0}
+.enso path{fill:none;stroke:var(--ocre);stroke-width:3.2;stroke-linecap:round;opacity:.5;stroke-dasharray:470;stroke-dashoffset:470;animation:enso 4.5s cubic-bezier(.3,.6,.2,1) .8s forwards}
+.enso path.fin{stroke-width:1;opacity:.35;stroke-dasharray:400;stroke-dashoffset:400;animation-delay:1.2s}
+@keyframes enso{to{stroke-dashoffset:0}}
+.hanko{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;margin-left:.9rem;vertical-align:middle;background:#b5432f;color:#f6ead9;font-family:var(--jp);font-weight:600;font-size:.95rem;border-radius:2px;transform:rotate(-3deg);opacity:.9}
+footer{position:relative;padding-top:5.5rem}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:72px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'><g fill='%23030504' stroke='%238fbf7a' stroke-width='.8'><circle cx='0' cy='20' r='20'/><circle cx='0' cy='20' r='15'/><circle cx='0' cy='20' r='10'/><circle cx='0' cy='20' r='5'/><circle cx='40' cy='20' r='20'/><circle cx='40' cy='20' r='15'/><circle cx='40' cy='20' r='10'/><circle cx='40' cy='20' r='5'/><circle cx='20' cy='10' r='20'/><circle cx='20' cy='10' r='15'/><circle cx='20' cy='10' r='10'/><circle cx='20' cy='10' r='5'/></g></svg>") repeat;opacity:.3;-webkit-mask-image:linear-gradient(to bottom,transparent,#000);mask-image:linear-gradient(to bottom,transparent,#000)}
+@media(prefers-reduced-motion:reduce){.enso path{animation:none;stroke-dashoffset:0}}
+
+/* réglages */
+.enso{width:108%}
+.jp-vert{right:.8rem}
+footer::before{height:96px;background-size:80px 40px;opacity:.34}
+
+footer::before{height:88px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%,#000 55%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 45%,#000 55%,transparent)}
 </style>
 </head>
 <body>
@@ -471,7 +496,7 @@ main>section.entre{animation-fill-mode:backwards}
         <button class="btn" data-go="services">Mes services</button>
       </div>
     </div>
-    <div class="scene" aria-hidden="true"><div class="flotte"><div class="objet">
+    <div class="scene" aria-hidden="true"><svg class="enso" viewBox="0 0 200 200"><path d="M62.8 20.2A88 88 0 1 1 12.3 92.3"/><path class="fin" d="M85.8 19.2A82 82 0 1 1 19.2 114.2"/></svg><div class="flotte"><div class="objet">
       <svg class="couche c3" viewBox="-20 -30 160 172"><use href="#siege" width="120" height="112"/></svg>
       <svg class="couche c2" viewBox="-20 -30 160 172"><use href="#siege" width="120" height="112"/></svg>
       <svg class="couche c1" viewBox="-20 -30 160 172"><use href="#siege" width="120" height="112"/><text x="60" y="64" text-anchor="middle" class="logo-e18">E18</text>
@@ -487,17 +512,18 @@ main>section.entre{animation-fill-mode:backwards}
           <text class="note" x="1" y="-17">♪</text><text class="note n2" x="-4" y="-18">♫</text>
         </g></svg>
     </div></div></div>
+    <div class="jp-vert" lang="ja" aria-hidden="true">映像・写真・音楽</div>
   </div>
   <div class="sommaire">
     <h3>Sommaire</h3>
-    <button class="rang" data-scroll="photos-accueil"><span class="num">1</span><span><span class="tit">Accueil</span><span class="des">Mes photos et ma disponibilité. Vous êtes ici.</span></span><span class="fl">↓</span></button>
-    <button class="rang" data-go="presentation"><span class="num">2</span><span><span class="tit">Présentation</span><span class="des">Qui je suis, d’où je viens, ce que je veux faire.</span></span><span class="fl">→</span></button>
-    <button class="rang" data-go="projets"><span class="num">3</span><span><span class="tit">Projets</span><span class="des">Photos, vidéos et courts métrages.</span></span><span class="fl">→</span></button>
-    <button class="rang" data-go="services"><span class="num">4</span><span><span class="tit">Services</span><span class="des">Ce que je propose et mon matériel.</span></span><span class="fl">→</span></button>
-    <button class="rang" data-go="contact"><span class="num">5</span><span><span class="tit">Contact</span><span class="des">Un message, mes réseaux, réponse sous 24 h.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-scroll="photos-accueil"><span class="num">1</span><span><span class="tit">Accueil<span class="jp" lang="ja">入口</span></span><span class="des">Mes photos et ma disponibilité. Vous êtes ici.</span></span><span class="fl">↓</span></button>
+    <button class="rang" data-go="presentation"><span class="num">2</span><span><span class="tit">Présentation<span class="jp" lang="ja">自己紹介</span></span><span class="des">Qui je suis, d’où je viens, ce que je veux faire.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-go="projets"><span class="num">3</span><span><span class="tit">Projets<span class="jp" lang="ja">作品</span></span><span class="des">Photos, vidéos et courts métrages.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-go="services"><span class="num">4</span><span><span class="tit">Services<span class="jp" lang="ja">仕事</span></span><span class="des">Ce que je propose et mon matériel.</span></span><span class="fl">→</span></button>
+    <button class="rang" data-go="contact"><span class="num">5</span><span><span class="tit">Contact<span class="jp" lang="ja">連絡</span></span><span class="des">Un message, mes réseaux, réponse sous 24 h.</span></span><span class="fl">→</span></button>
   </div>
   <div class="photos-accueil" id="photos-accueil">
-    <div class="titre-ligne"><h2>Mes photos</h2><button class="btn" data-go="projets-photos">Voir toutes mes photos</button></div>
+    <div class="titre-ligne"><h2>Mes photos<span class="jp" lang="ja">写真</span></h2><button class="btn" data-go="projets-photos">Voir toutes mes photos</button></div>
     <!-- Remplacez chaque <span class="img"> par : <img class="img" src="images/ma-photo.jpg" alt="Description"> -->
     <div class="cadre-unique neon" data-tilt data-go="projets-photos" role="button" tabindex="0" aria-label="Voir toutes mes photos">
       <div class="diapos">
@@ -536,7 +562,7 @@ main>section.entre{animation-fill-mode:backwards}
   <div class="pres">
     <div class="portrait"><img data-p="portrait" alt="Portrait de Thomas LESEC"></div>
     <div>
-      <h2>Qui je suis</h2>
+      <h2>Qui je suis<span class="jp" lang="ja">自己紹介</span></h2>
       <p>Je m’appelle Thomas, j’ai 19 ans et je viens de Rennes. Photographe, réalisateur, cadreur et monteur, je me forme à l’audiovisuel et je veux travailler dans le cinéma, la musique, le streaming et le sport.</p>
       <h3>D’où je viens</h3>
       <p>J’ai passé un bac professionnel électricité à La Providence, à Montauban-de-Bretagne (2022 à 2025), avant de me tourner vers l’audiovisuel. Je suis aujourd’hui en licence Audiovisuel à Ynov Campus Rennes, depuis 2025.</p>
@@ -557,7 +583,7 @@ main>section.entre{animation-fill-mode:backwards}
 <!-- PROJETS -->
 <section id="projets" hidden>
   <div class="projets">
-    <h2>Projets</h2>
+    <h2>Projets<span class="jp" lang="ja">作品</span></h2>
     <div class="sous" role="tablist" aria-label="Type de projets">
       <button role="tab" data-sub="photos">Photos</button>
       <button role="tab" data-sub="videos">Vidéos et courts métrages</button>
@@ -609,7 +635,7 @@ main>section.entre{animation-fill-mode:backwards}
 <!-- SERVICES -->
 <section id="services" hidden>
   <div class="services">
-    <h2>Services</h2>
+    <h2>Services<span class="jp" lang="ja">仕事</span></h2>
     <div class="cols">
       <div>
         <h3>Ce que je propose</h3>
@@ -649,7 +675,7 @@ main>section.entre{animation-fill-mode:backwards}
 <section id="contact" hidden>
   <div class="contact">
     <div>
-      <h2>Écrivez-moi</h2>
+      <h2>Écrivez-moi<span class="jp" lang="ja">連絡</span></h2>
       <p style="margin-bottom:1.5rem">Réponse sous 24 h maximum.</p>
       <form id="form">
         <label>Nom<input name="name" type="text" required autocomplete="name"></label>
@@ -671,7 +697,7 @@ main>section.entre{animation-fill-mode:backwards}
 
 </main>
 
-<footer>© <span id="annee"></span> Thomas LESEC, E18. Tous droits réservés sur les photos et vidéos présentées.</footer>
+<footer>© <span id="annee"></span> Thomas LESEC, E18. Tous droits réservés sur les photos et vidéos présentées.<span class="hanko" lang="ja" aria-hidden="true">映</span></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
   <button class="lb-x" aria-label="Fermer">✕</button>
