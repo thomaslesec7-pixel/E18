@@ -505,9 +505,63 @@ input,textarea{width:100%;max-width:100%}
 .petales i{background:#f3d9d4}
 .lune{background:radial-gradient(circle at 40% 38%,rgba(250,238,205,.4),rgba(214,180,110,.18) 58%,rgba(200,163,90,.05) 72%,transparent 73%);box-shadow:0 0 70px 8px rgba(200,163,90,.1)}
 @media(max-width:760px){.lune{display:none}}
+
+/* ===== Intro cinéma ===== */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#030504;overflow:hidden;cursor:pointer;animation:introOut .5s ease 1.95s forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.intro.fin{animation:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.intro .cible{position:relative;width:min(62vmin,340px);aspect-ratio:1}
+.intro .cible svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#dbe6d0;stroke-width:.8;opacity:.55}
+.intro .sweep{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 0deg,rgba(143,191,122,0) 0deg,rgba(143,191,122,.5) 88deg,rgba(143,191,122,0) 90deg 360deg);animation:spin .6s linear 3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro .nb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--logo);font-weight:800;font-size:min(34vmin,190px);color:#dbe6d0;opacity:0;animation:vis .6s linear}
+.intro .n2{animation-delay:.6s}
+.intro .n1{animation-delay:1.2s}
+@keyframes vis{0%,96%{opacity:1}100%{opacity:0}}
+.intro .flash{position:absolute;inset:0;background:#dbe6d0;opacity:0;animation:flash .3s ease-out 1.8s}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.intro .vignette{position:absolute;inset:0;background:radial-gradient(circle,transparent 35%,rgba(0,0,0,.75))}
+.intro .rayure{position:absolute;top:0;bottom:0;width:1px;background:rgba(219,230,208,.22);animation:rayure .5s steps(1) infinite}
+@keyframes rayure{0%{left:22%}25%{left:63%}50%{left:41%}75%{left:81%}100%{left:12%}}
+.intro .marque{position:absolute;bottom:9vh;left:0;right:0;text-align:center;font-family:var(--display);font-weight:500;letter-spacing:.5em;font-size:.75rem;color:var(--ocre)}
+.intro .passer{position:absolute;bottom:3vh;right:1.2rem;font-size:.8rem;color:var(--sauge);opacity:.5}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+
+/* ===== Salut du bonhomme ===== */
+.scene{cursor:pointer}
+.bonhomme .bulle{font-family:var(--display);font-size:3.2px;font-weight:700;fill:var(--sauge);stroke:none;opacity:0;transition:opacity .25s}
+.bonhomme.salut .bulle{opacity:1}
+.bonhomme.salut .note{animation:none;opacity:0}
+.bonhomme.salut .jambe{animation:none}
+.bonhomme.salut .bras.a{animation:salue .4s ease-in-out infinite alternate}
+@keyframes salue{from{transform:rotate(-135deg)}to{transform:rotate(-170deg)}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="rayure"></div>
+  <div class="cible">
+    <div class="sweep"></div>
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><path d="M50 0V100M0 50H100"/></svg>
+    <span class="nb n3">3</span><span class="nb n2">2</span><span class="nb n1">1</span>
+  </div>
+  <div class="vignette"></div><div class="flash"></div>
+  <div class="marque notranslate" translate="no">E18 PRODUCTION</div>
+  <div class="passer">Cliquer pour passer</div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById("intro");
+  try {
+    if (sessionStorage.getItem("introVue") || (location.hash && location.hash !== "#accueil") || matchMedia("(prefers-reduced-motion:reduce)").matches){ el.remove(); return; }
+    sessionStorage.setItem("introVue", "1");
+  } catch (e) {}
+  function fin(){ el.classList.add("fin"); setTimeout(function(){ el.remove(); }, 450); }
+  el.addEventListener("click", fin);
+  addEventListener("keydown", fin, {once: true});
+  setTimeout(function(){ el.remove(); }, 3200);
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="siege" viewBox="0 0 120 112">
   <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M28 90V52a32 32 0 0 1 64 0v38"/>
@@ -570,7 +624,7 @@ input,textarea{width:100%;max-width:100%}
           <path class="casque" d="M-2.9 -13.4a2.9 3.1 0 0 1 5.8 0"/><ellipse class="cup" cx="-.2" cy="-13" rx=".85" ry="1.3"/>
           <g class="jambe a"><rect class="noir" x="-.75" y="-5.4" width="1.5" height="5.4" rx=".7"/></g>
           <g class="bras a"><rect class="noir" x="-.65" y="-10.8" width="1.3" height="4.8" rx=".6"/></g>
-          <text class="note" x="1" y="-17">♪</text><text class="note n2" x="-4" y="-18">♫</text>
+          <text class="bulle" x="0" y="-19" text-anchor="middle">Salut !</text><text class="note" x="1" y="-17">♪</text><text class="note n2" x="-4" y="-18">♫</text>
         </g></svg>
     </div></div></div>
   </div>
@@ -928,19 +982,29 @@ cadreU.addEventListener("keydown", e => { if (e.key === "Enter") location.hash =
 
 // Le petit bonhomme marche sur l’arche du siège, puis disparaît, en boucle
 const bonhomme = document.getElementById("bonhomme");
+let salut = 0;
 function marche(ms){
-  const u = ((ms / 1000) % 12) / 12, walk = Math.min(u / .68, 1);
-  const th = Math.PI * (165 - 150 * walk) / 180;
+  let th, op = 1, sc = 1;
+  const t = ms - salut, enSalut = salut && t < 2600;
+  if (enSalut){
+    th = Math.PI / 2;                                 // en haut de l'arche
+    sc = Math.min(1, .4 + t / 250 * .6);              // il apparaît d'un petit bond
+    op = t > 2250 ? 1 - (t - 2250) / 350 : 1;
+  } else {
+    const u = ((ms / 1000) % 12) / 12, walk = Math.min(u / .68, 1);
+    th = Math.PI * (165 - 150 * walk) / 180;
+    if (u < .04){ op = u / .04; sc = .4 + .6 * op; }
+    else if (u > .68 && u < .74){ op = 1 - (u - .68) / .06; sc = op; }
+    else if (u >= .74){ op = 0; }
+  }
+  bonhomme.classList.toggle("salut", !!enSalut);
   const x = 60 + 34 * Math.cos(th), y = 52 - 34 * Math.sin(th), phi = 90 - th * 180 / Math.PI;
-  let op = 1, sc = 1;
-  if (u < .04){ op = u / .04; sc = .4 + .6 * op; }
-  else if (u > .68 && u < .74){ op = 1 - (u - .68) / .06; sc = op; }
-  else if (u >= .74){ op = 0; }
   bonhomme.setAttribute("transform", `translate(${x} ${y}) rotate(${phi}) scale(${sc * 1.9})`);
   bonhomme.setAttribute("opacity", op);
   requestAnimationFrame(marche);
 }
 if (!calme) requestAnimationFrame(marche);
+document.querySelector(".scene").addEventListener("click", () => { salut = performance.now(); });
 
 // Agrandissement des photos au clic
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lb-cap");
